@@ -1,17 +1,25 @@
 import os
 
-ENTRY = 'My alarm and I had a disagreement. It wanted 6 AM. I wanted justice. Justice won.'
+ENTRY = "My alarm and I had a disagreement. It wanted 6 AM. I wanted justice. Justice won."
 LIMIT = 120
 
-def main():
-    if not ENTRY.strip():
+
+def validate(entry):
+    if not entry.strip():
         raise ValueError("entry is empty")
-    if len(ENTRY) > LIMIT:
-        raise ValueError(f"entry is {len(ENTRY)} chars, limit is {LIMIT}")
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w") as f:
-        f.write(ENTRY)
+    if len(entry) > LIMIT:
+        raise ValueError(f"entry is {len(entry)} chars, limit is {LIMIT}")
+    return entry
+
+
+def main():
+    text = validate(ENTRY)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
 
 if __name__ == "__main__":
     main()
